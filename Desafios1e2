@@ -1,0 +1,83 @@
+import kotlin.random.Random
+
+fun main() {
+
+    val cartas = mutableListOf<Int>()
+    var pontos = 0
+
+    // criando cartas 1 a 13
+    for (i in 1..13) {
+        cartas.add(i)
+    }
+
+    // embaralhando
+    cartas.shuffle()
+
+    println("Cartas embaralhadas!")
+
+    while (cartas.isNotEmpty()) {
+
+        println("\nAdivinhe a carta do topo (1 a 13):")
+        val palpite = readLine()?.toIntOrNull()
+
+        val topo = cartas.removeAt(cartas.size - 1)
+
+        if (palpite == topo) {
+            println("🎉 Acertou! Carta era $topo")
+            pontos += 10
+        } else {
+            println("❌ Errou! Carta era $topo")
+        }
+
+        println("Pontuação atual: $pontos")
+        println("Cartas restantes: ${cartas.size}")
+    }
+
+    println("\n🏆 Fim do jogo!")
+    println("Pontuação final: $pontos")
+}
+
+
+-------------------------- DESAFIO 2 -------------------------------------------
+import kotlin.random.Random
+
+fun main() {
+
+    var filaCarros = 0
+    var semaforoAberto = true
+    var tempo = 0
+
+    while (tempo < 60) { // simulação de 60 segundos
+
+        // chance de chegar carro
+        if (Random.nextBoolean()) {
+            filaCarros++
+            println("🚗 Um carro chegou. Carros na fila: $filaCarros")
+        }
+
+        if (semaforoAberto) {
+            println("🟢 Semáforo aberto")
+
+            if (filaCarros > 0) {
+                println("🚗 Um carro passou")
+                filaCarros--
+            }
+
+        } else {
+            println("🔴 Semáforo fechado. Carros esperando: $filaCarros")
+        }
+
+        Thread.sleep(1000)
+        tempo++
+
+        // controla o tempo do semáforo
+        if (tempo % 15 == 0) {
+            semaforoAberto = true
+        } else if (tempo % 15 == 5) {
+            semaforoAberto = false
+        }
+    }
+
+    println("Simulação encerrada.")
+}
+
